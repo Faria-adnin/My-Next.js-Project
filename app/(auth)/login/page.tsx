@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Login() {
     return(
        <div className="bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
@@ -39,12 +41,12 @@ export default function Login() {
         </div>
 
         <div className="text-right">
-          <a
+          <Link
             href="/forgot-password"
             className="text-sm text-cyan-600 hover:underline"
           >
             Forgot Password?
-          </a>
+          </Link>
         </div>
 
         <button
@@ -58,9 +60,9 @@ export default function Login() {
 
       <p className="text-center text-sm text-slate-500 mt-6">
         Don't have an account?{" "}
-        <a href="/register" className="text-cyan-600 font-semibold">
+        <Link href="/register" className="text-cyan-600 font-semibold">
           Register
-        </a>
+        </Link>
       </p>
 
     </div>

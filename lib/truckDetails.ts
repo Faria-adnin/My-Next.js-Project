@@ -13,7 +13,7 @@ export async function getTruckDetails() {
         `SELECT driver_name, driver_gate_pass
          FROM do_truck_details_entry
          WHERE last_update LIKE ?`,
-        ["2026-05-20%"]
+        ["2026-11-30%"]
     );
 
     return rows;

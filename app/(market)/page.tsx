@@ -31,12 +31,12 @@ export default function Home() {
           <button className="commonButton" onClick = {() => setExportContainer(exportCont + 1)}>Increase Export</button>
           <button className="commonButton" onClick = {() => setExportContainer(exportCont - 1)}> Decrease Export</button>
         </div>
-        <p className="totalRow">
+        <div className="totalRow">
           <input type="text" placeholder="Enter Container No" value={containerNo} onChange={(e) => setContainerNo(e.target.value)} />
           <p>Search for: {containerNo}</p>
           <span className="totalLabel">Total Container :</span>
           <span className="totalValue">{totalCont}</span>
-        </p>
+        </div>
 
         {totalCont > maxValue ? (
           <p style={{color: "red"}}>Total Container Exceeded the Maximum Value!</p>

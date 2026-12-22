@@ -1,17 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "../globals.css";
+import { Suspense } from "react";
 import Link from "next/link";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import CurrentYear from "../components/currentYear";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,11 +10,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-       <body className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-slate-50">
 
         {/* Header */}
         <header className="bg-white border-b border-slate-200 shadow-sm">
@@ -63,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
 
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} PortManagement. All rights reserved.
+            © <Suspense fallback={<span aria-hidden="true" className="inline-block w-[2.5ch]" />}><CurrentYear /></Suspense> PortManagement. All rights reserved.
           </p>
 
           <div className="flex gap-5 text-sm text-slate-500">
@@ -83,7 +69,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
       </footer>
 
-      </body>
-    </html>
+    </div>
   );
 }
