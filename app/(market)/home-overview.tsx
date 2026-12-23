@@ -251,17 +251,22 @@ export default function HomeOverview() {
             </section>
 
             <section aria-labelledby="tools-heading">
-                <div className="mb-6 max-w-2xl">
-                    <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-800">
-                        Made for daily operations
-                    </p>
-                    <h2 id="tools-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                        Everything important, easier to find
-                    </h2>
-                    <p className="mt-3 leading-7 text-slate-600">
-                        Move from a quick overview to the details your team needs with
-                        focused tools for container activity and truck entry records.
-                    </p>
+                <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="mb-6 max-w-2xl">
+                        <p className="text-sm font-bold uppercase tracking-[0.18em] text-cyan-800">
+                            Made for daily operations
+                        </p>
+                        <h2 id="tools-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                            Everything important, easier to find
+                        </h2>
+                        <p className="mt-3 leading-7 text-slate-600">
+                            Move from a quick overview to the details your team needs with
+                            focused tools for container activity and truck entry records.
+                        </p>
+                    </div>
+                    <Link href="/products" className="font-semibold text-cyan-800 hover:text-cyan-950">
+                        View Products <span aria-hidden="true">→</span>
+                    </Link>
                 </div>
 
                 <div className="home-stagger grid gap-5 md:grid-cols-3">

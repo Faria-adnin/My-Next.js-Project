@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import { createPortal } from "react-dom";
 
 const TOTAL = 12.4; // seconds
 
@@ -31,7 +30,7 @@ const STYLES = `
     border-radius: 0.5rem;
     background: rgb(6 38 63 / 0.72);
     box-shadow: 0 3px 3px rgb(0 0 0 / 0.65);
-    font-size: 60px;
+    font-size: 40px;
     font-weight: 800;
     line-height: 1.1;
     text-align: center;
@@ -177,10 +176,7 @@ export default function PortIntro() {
     const pathname = usePathname();
     const [visible, setVisible] = useState(() => !hasLoaded && pathname === "/");
 
-    const [mounted, setMounted] = useState(false);
-
     useEffect(() => {
-        setMounted(true);
         hasLoaded = true;
     }, []);
 
@@ -196,10 +192,10 @@ export default function PortIntro() {
         };
     }, [visible]);
 
-    if (!mounted || !visible || pathname !== "/") return null;
+    if (!visible || pathname !== "/") return null;
 
-    // Rendered into <body>, so no layout wrapper can move or clip the overlay.
-    return createPortal(
+    // Part of the server HTML, so it covers the page from the first paint.
+    return (
         <div
             className="pi-overlay"
             style={{ position: "fixed", inset: 0, zIndex: 9999, "--total": `${TOTAL}s` } as CSSProperties}
@@ -302,12 +298,9 @@ export default function PortIntro() {
             <p className="pi-subtitle">Efficiently manage your port operations and logistics. <br />
                 with our comprehensive suite of tools.
             </p>
-
             <button type="button" className="pi-skip" onClick={() => setVisible(false)}>
                 Skip intro
             </button>
-            
-        </div>,
-        document.body,
+        </div>
     );
 }
