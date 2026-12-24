@@ -1,3 +1,5 @@
+import DocumentLibrary from "../_library/DocumentLibrary";
+
 export function generateStaticParams(): { slug: string[] }[] {
     return [{ slug: [] }];
 }
@@ -21,9 +23,5 @@ export default async function Docs({
             </div>
         )
     } 
-    return (
-        <div>
-            <h1>Docs Home Page</h1>
-        </div>
-    )
+    return <DocumentLibrary />
 }

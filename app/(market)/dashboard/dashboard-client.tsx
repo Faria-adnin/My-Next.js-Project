@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import CommandCenter from "./_command/CommandCenter";
 
 type TruckRecord = {
     driver_name: string | null;
@@ -20,6 +21,7 @@ export default function DashboardClient() {
     const [date, setDate] = useState(initialDate);
     const [search, setSearch] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [refreshKey, setRefreshKey] = useState(0);
     const [trucks, setTrucks] = useState<TruckRecord[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -93,7 +95,7 @@ export default function DashboardClient() {
 
         void loadTrucks();
         return () => controller.abort();
-    }, [date]);
+    }, [date, refreshKey]);
 
     function resetContainers() {
         setImportCount(initialImportCount);
@@ -226,6 +228,16 @@ export default function DashboardClient() {
                     </p>
                 </article>
             </section>
+
+            <CommandCenter
+                importCount={importCount}
+                exportCount={exportCount}
+                isLoading={isLoading}
+                onRefresh={() => {
+                    setCurrentPage(1);
+                    setRefreshKey((key) => key + 1);
+                }}
+            />
 
             <section className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,0.8fr)]">
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
